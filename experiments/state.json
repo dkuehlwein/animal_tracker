@@ -1,5 +1,5 @@
 {
-  "active_experiment_id": 44,
+  "active_experiment_id": null,
   "backlog": [
     {
       "hypothesis": "CONCLUDED 2026-06-15 (keep). Same-channel \ud83d\udd0d REVIEW prefix on status\u2208{NO_ANIMAL,UNCLASSIFIABLE} flags 99% of FP at 0 FN; live since 06-12, location-agnostic. Second-channel routing is OUT per Daniel (no 2nd channel \u2014 adds overhead, won't click two). See runs/0001 + LEARNINGS.",
@@ -319,10 +319,10 @@
       "validation": "live"
     },
     {
-      "hypothesis": "2026-11-14: raise PERFORMANCE_REVIEW_SAMPLE_RATE 0.75->1.0 (exp #43's pre-registered escalation). 5909 lost a blackbird visit at 0.75; 4/4 sampled-out bursts in the 0.75 window were animals. Cost ~+0.25 REVIEW/day. Restart 11-15T03:25. See runs/0031.",
+      "hypothesis": "CONCLUDED 2026-11-28 (keep 1.0). 14 nights: +9 REVIEW pings, 1 visit saved (5976), 0 sampled out; revert criterion (fatigue) not met \u2014 11-25 freeze is a general labelling pause, not caused by extra pings. Revisit downward when spring volume returns. See runs/0031.",
       "id": 44,
       "slug": "review-sample-rate-1",
-      "status": "active",
+      "status": "concluded",
       "validation": "live"
     }
   ],
@@ -448,7 +448,7 @@
       "replaced_at": "2026-11-15T03:25+01:00"
     }
   ],
-  "last_heartbeat_loopday": "2026-11-27",
+  "last_heartbeat_loopday": "2026-11-28",
   "last_metrics": {
     "date": "2026-11-28",
     "error_count": 0,
@@ -493,8 +493,8 @@
   },
   "last_scene_change_alert_loopday": "2026-10-19",
   "last_staleness_alert_loopday": "2026-10-03",
-  "last_tick_completed_day": "2026-11-27",
-  "nightly_verdict": "Both alerts today were a real woodpigeon at the pond around 11:00. No labels from you since 22 Nov, so tuning stays frozen and nothing changes.",
+  "last_tick_completed_day": "2026-11-28",
+  "nightly_verdict": "Both alerts today were a person walking past the camera, so both were muted. The two-week test of sending every review photo ends as a keep: about 9 extra pings saved one blackbird visit. Tuning stays frozen until you label again.",
   "paused": false,
   "pending_restart_at": null,
   "watermark": 6001

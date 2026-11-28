@@ -3697,3 +3697,8 @@ Still open: `;;;;;;animal`-rollup MAIN FPs on rock/ornament boxes (5989 is anoth
 2 triggers: 5998/5999 MAIN at 10:01 (IDENTIFIED `bird` 0.77 / `;;;;;;animal` rollup 0.78, MD boxes on the bird), one woodpigeon visit, frames checked, tier-2 `animal` x2. fp_rate 0/2 (tier-2 only; no human labels).
 **Exp #44 night 13:** no review-class rows. Running total: +9 pings, 1 visit saved. Window ends ~11-28, so conclude on the next tick. No deploy.
 **Freeze continues** (no human labels since 11-22 11:51 UTC). Still open: `;;;;;;animal`-rollup MAIN FPs on static-object boxes; winter volume re-baseline (27/night stale; last 13 nights 19/6/15/20/3/1/2/9/2/2/1/8/2); bot token in `httpx` INFO logs (Daniel's call).
+
+## 2026-11-28 — tick (exp #44 night 14, CONCLUDED keep)
+2 triggers: 6000/6001 HUMAN at 09:10/09:11 (classifier `human` 0.999/0.97), `[HUMAN-GATE]` muted. Frames checked: a person's legs passing the lens, no animal. No tier-2 needed. fp_rate n/a (0 labelled).
+**Exp #44 concluded KEEP 1.0:** 14 nights, +9 pings (~0.64/night, 4 from windy 11-15), 1 visit saved (5976), `review_sampled_out`=0 throughout. Revert criterion not met: only 2 REVIEW pings since the last human label, both of which 0.75 would also have sent. Slot freed; no new experiment while frozen.
+**Freeze continues** (no human labels since 11-22 11:51 UTC). Still open: `;;;;;;animal`-rollup MAIN FPs on static-object boxes; winter volume re-baseline (27/night stale; last 14 nights 19/6/15/20/3/1/2/9/2/2/1/8/2/2); bot token in `httpx` INFO logs (Daniel's call). No deploy.

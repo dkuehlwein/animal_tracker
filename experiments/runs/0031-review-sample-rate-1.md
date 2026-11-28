@@ -1,7 +1,7 @@
 ---
 id: 44
 slug: review-sample-rate-1
-status: active
+status: concluded   # 2026-11-28: KEEP at 1.0 — 14-night window: +9 pings, 1 visit saved (5976), 0 sampled out; freeze not tied to extra pings
 validation: live   # env delta; replay stub
 hypothesis: "Review sampling at 0.75 still loses whole animal visits (5909, 11-14), and in the 0.75 window every sampled-out burst (4/4) was a blackbird. In late autumn, review-class volume is low and its sampled-out tail is mostly low-light birds SpeciesNet does not box (#31/#36). Setting the rate to 1.0 removes visit loss to sampling for ~+0.25 REVIEW pings/day."
 created: 2026-11-14
@@ -119,3 +119,18 @@ it stays in code (0 sampled out is the intended outcome, not a zero-firings reti
 - 2 triggers, 0 ERROR, 0 HUMAN, 0 `[HUMAN-PROXIMITY]`, 0 review-class. Both MAIN, sent immediately: 5998 (10:01:01) IDENTIFIED `;aves;;;;;bird` 0.77, MD 0.86 box on the bird; 5999 (10:01:34) IDENTIFIED `;;;;;;animal` rollup 0.78 (raw top `;aves;;;;;bird` 0.47), MD 0.78 box on the bird. Frames checked: a **woodpigeon** at the pond's right edge, then on the rocks behind the pond. One visit. The rollup box sits on the pigeon, not the rock/ornament class. Both below the sharpness floor (9.3/8.9, frosty morning), which does not matter for MAIN rows. Tier-2 `animal` x2.
 - No review-class row, so the sample rate decided nothing tonight. **Cost today: +0 pings, 0 visits saved. Running total over 13 nights: +9 pings, 1 visit saved.**
 - Self-audit: no new human labels (last 11-22 11:51 UTC, 5 days). Freeze continues (`feedback_starved_since` 2026-11-25). Camera up since 11-15 03:30 (systemctl). The observation window ends ~11-28: conclude exp #44 on the next tick. No deploy.
+
+### Night 14 (2026-11-28, rows 6000-6001) — CONCLUDED (keep)
+
+- 2 triggers (09:10/09:11), 0 ERROR, 0 MAIN, 0 review-class. Both HUMAN and `[HUMAN-GATE]` muted. 6000: classifier `human` 0.999, pc 0.53. 6001: `human` 0.97, MD box 0.40. Frames checked: a person's legs walking past close to the lens (6000), then a dark blurred near-lens occlusion of the same person (6001). No concealed animal. HUMAN rows need no tier-2 label (same as nights 8/16 of #43).
+- **Cost today: +0 pings, 0 visits saved. Final total over 14 nights (11-15..11-28): +9 REVIEW pings and 1 visit saved (5976, a dark blackbird at the pond on 11-22).**
+- Self-audit: no new human labels (last 11-22 11:51 UTC, 6 days). Freeze continues (`feedback_starved_since` 2026-11-25). Camera up since 11-15 03:30:11 (systemctl).
+
+## Conclusion (2026-11-28): KEEP `PERFORMANCE_REVIEW_SAMPLE_RATE` = 1.0
+
+- Deploy verified: `review_sampled_out` = 0 on every review-class row after the restart, and there were no `[REVIEW-SAMPLE]` log lines.
+- Cost: +9 pings in 14 nights (~0.64/night). That is ~2.5x the predicted +0.25/day, but 4 of the 9 came from one windy night (11-15). In absolute terms it is still under 1 ping per night.
+- Benefit: 1 whole visit saved (5976) that 0.75 would have lost with no sibling. This is the pre-registered #31/#36 mechanism. 1 visit per 9 extra pings is far better than the 1/155 ratio that motivated sampling in July.
+- Revert criterion not met. The 11-25 freeze is not fatigue from this change: since Daniel's last label (11-22), only 2 REVIEW pings were sent (5993, 5997), and both would also have been sent at 0.75. All the MAIN alerts in that span are unlabelled too, so it is a general labelling pause, not a REVIEW stall. No `/rollback`.
+- This is a keep, not the zero-firings case: the knob is in use, and 0 sampled out is its intended effect. The sampling code stays. Per the pre-registered exit, revisit downward only when spring volume returns.
+- Per PROTOCOL "Review sampling": not credited with any fp_rate change.
