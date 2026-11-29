@@ -448,7 +448,7 @@
       "replaced_at": "2026-11-15T03:25+01:00"
     }
   ],
-  "last_heartbeat_loopday": "2026-11-28",
+  "last_heartbeat_loopday": "2026-11-29",
   "last_metrics": {
     "date": "2026-11-29",
     "error_count": 0,
@@ -493,8 +493,8 @@
   },
   "last_scene_change_alert_loopday": "2026-10-19",
   "last_staleness_alert_loopday": "2026-10-03",
-  "last_tick_completed_day": "2026-11-28",
-  "nightly_verdict": "Both alerts today were a person walking past the camera, so both were muted. The two-week test of sending every review photo ends as a keep: about 9 extra pings saved one blackbird visit. Tuning stays frozen until you label again.",
+  "last_tick_completed_day": "2026-11-29",
+  "nightly_verdict": "One photo today was a person's legs walking close past the camera; it was too dark to be recognised as a person, so it reached you as a review photo. Nothing changed; tuning stays frozen until you label again.",
   "paused": false,
   "pending_restart_at": null,
   "watermark": 6003
