@@ -450,7 +450,7 @@
   ],
   "last_heartbeat_loopday": "2026-11-28",
   "last_metrics": {
-    "date": "2026-11-28",
+    "date": "2026-11-29",
     "error_count": 0,
     "error_rate": 0.0,
     "fn_ci": null,
@@ -484,9 +484,9 @@
     "n_cant_tell": 0,
     "n_claude": 0,
     "n_human": 0,
-    "n_human_suppressed": 2,
+    "n_human_suppressed": 1,
     "n_md": 0,
-    "n_person": 0,
+    "n_person": 1,
     "n_sampled_out": 0,
     "n_unlabeled": 0,
     "total_triggers": 2
@@ -497,5 +497,5 @@
   "nightly_verdict": "Both alerts today were a person walking past the camera, so both were muted. The two-week test of sending every review photo ends as a keep: about 9 extra pings saved one blackbird visit. Tuning stays frozen until you label again.",
   "paused": false,
   "pending_restart_at": null,
-  "watermark": 6001
+  "watermark": 6003
 }
