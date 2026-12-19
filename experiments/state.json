@@ -451,46 +451,46 @@
   "last_auth_alert_loopday": "2026-12-18",
   "last_heartbeat_loopday": "2026-11-29",
   "last_metrics": {
-    "date": "2026-11-29",
+    "date": "2026-12-19",
     "error_count": 0,
     "error_rate": 0.0,
     "fn_ci": null,
     "fn_rate": "unmeasured",
     "fp_ci": [
-      0.0,
-      1.0
+      0.05699005319749392,
+      0.31489802163525293
     ],
     "fp_claude_ci": [
-      0.0,
-      1.0
+      0.15003898915214947,
+      0.8499610108478506
     ],
-    "fp_claude_count": 0,
-    "fp_claude_rate": 0.0,
-    "fp_count": 0,
+    "fp_claude_count": 2,
+    "fp_claude_rate": 0.5,
+    "fp_count": 4,
     "fp_human_ci": [
-      0.0,
-      1.0
+      0.007716666143453149,
+      0.20991155070258877
     ],
-    "fp_human_count": 0,
-    "fp_human_rate": 0.0,
+    "fp_human_count": 1,
+    "fp_human_rate": 0.043478260869565216,
     "fp_md_ci": [
-      0.0,
+      0.20654931437723745,
       1.0
     ],
-    "fp_md_count": 0,
-    "fp_md_rate": 0.0,
-    "fp_rate": 0.0,
+    "fp_md_count": 1,
+    "fp_md_rate": 1.0,
+    "fp_rate": 0.14285714285714285,
     "fp_trustworthy": true,
-    "labeled_triggers": 0,
+    "labeled_triggers": 28,
     "n_cant_tell": 0,
-    "n_claude": 0,
-    "n_human": 0,
-    "n_human_suppressed": 1,
-    "n_md": 0,
-    "n_person": 1,
+    "n_claude": 4,
+    "n_human": 23,
+    "n_human_suppressed": 12,
+    "n_md": 1,
+    "n_person": 0,
     "n_sampled_out": 0,
     "n_unlabeled": 0,
-    "total_triggers": 2
+    "total_triggers": 40
   },
   "last_scene_change_alert_loopday": "2026-10-19",
   "last_staleness_alert_loopday": "2026-12-19",
@@ -498,5 +498,5 @@
   "nightly_verdict": "One photo today was a person's legs walking close past the camera; it was too dark to be recognised as a person, so it reached you as a review photo. Nothing changed; tuning stays frozen until you label again.",
   "paused": false,
   "pending_restart_at": null,
-  "watermark": 6003
+  "watermark": 6043
 }
