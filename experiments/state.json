@@ -449,7 +449,7 @@
     }
   ],
   "last_auth_alert_loopday": "2026-12-18",
-  "last_heartbeat_loopday": "2026-12-20",
+  "last_heartbeat_loopday": "2026-12-21",
   "last_metrics": {
     "date": "2026-12-20",
     "error_count": 0,
@@ -494,8 +494,8 @@
   },
   "last_scene_change_alert_loopday": "2026-10-19",
   "last_staleness_alert_loopday": "2026-12-19",
-  "last_tick_completed_day": "2026-12-20",
-  "nightly_verdict": "Quiet day: all three triggers were people walking past the camera, so no photos were sent and I changed nothing. The Pi's WiFi switched to the weaker 5 GHz band from 17:25 to 18:01 and the Telegram connection failed during that time, which may also explain last week's missed alerts.",
+  "last_tick_completed_day": "2026-12-21",
+  "nightly_verdict": "Empty day: nothing triggered the camera, and a check of the all-day timelapse found no animal that was missed. No change made; the WiFi stayed on the stable 2.4 GHz band all day.",
   "paused": false,
   "pending_restart_at": null,
   "watermark": 6046
