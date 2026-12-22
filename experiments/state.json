@@ -449,7 +449,7 @@
     }
   ],
   "last_auth_alert_loopday": "2026-12-18",
-  "last_heartbeat_loopday": "2026-12-21",
+  "last_heartbeat_loopday": "2026-12-22",
   "last_metrics": {
     "date": "2026-12-22",
     "error_count": 0,
@@ -494,8 +494,8 @@
   },
   "last_scene_change_alert_loopday": "2026-10-19",
   "last_staleness_alert_loopday": "2026-12-19",
-  "last_tick_completed_day": "2026-12-21",
-  "nightly_verdict": "Empty day: nothing triggered the camera, and a check of the all-day timelapse found no animal that was missed. No change made; the WiFi stayed on the stable 2.4 GHz band all day.",
+  "last_tick_completed_day": "2026-12-22",
+  "nightly_verdict": "Quiet day with two real birds (a blackbird and a magpie), both sent to you, plus one person near the camera that was correctly kept silent. No missed animals found in the all-day timelapse; no change made while I wait for your feedback.",
   "paused": false,
   "pending_restart_at": null,
   "watermark": 6049
