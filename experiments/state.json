@@ -451,7 +451,7 @@
   "last_auth_alert_loopday": "2026-12-18",
   "last_heartbeat_loopday": "2026-12-22",
   "last_metrics": {
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "error_count": 0,
     "error_rate": 0.0,
     "fn_ci": null,
@@ -469,13 +469,13 @@
     "fp_count": 0,
     "fp_human_ci": [
       0.0,
-      1.0
+      0.6576197724933469
     ],
     "fp_human_count": 0,
     "fp_human_rate": 0.0,
     "fp_md_ci": [
       0.0,
-      0.6576197724933469
+      1.0
     ],
     "fp_md_count": 0,
     "fp_md_rate": 0.0,
@@ -484,13 +484,13 @@
     "labeled_triggers": 2,
     "n_cant_tell": 0,
     "n_claude": 0,
-    "n_human": 0,
-    "n_human_suppressed": 1,
-    "n_md": 2,
+    "n_human": 2,
+    "n_human_suppressed": 0,
+    "n_md": 0,
     "n_person": 0,
     "n_sampled_out": 0,
     "n_unlabeled": 0,
-    "total_triggers": 3
+    "total_triggers": 2
   },
   "last_scene_change_alert_loopday": "2026-10-19",
   "last_staleness_alert_loopday": "2026-12-19",
@@ -498,5 +498,5 @@
   "nightly_verdict": "Quiet day with two real birds (a blackbird and a magpie), both sent to you, plus one person near the camera that was correctly kept silent. No missed animals found in the all-day timelapse; no change made while I wait for your feedback.",
   "paused": false,
   "pending_restart_at": null,
-  "watermark": 6049
+  "watermark": 6051
 }
