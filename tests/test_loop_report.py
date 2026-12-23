@@ -827,3 +827,64 @@ def test_summary_without_date_keeps_current_behaviour():
         current_loop_day="2026-06-11",
     )
     assert "42 images captured" in text
+
+
+# ---------------------------------------------------------------------------
+# Send retry: the verdict used to be lost silently on a transient ConnectError
+# ---------------------------------------------------------------------------
+
+def test_real_send_retries_failed_verdict_and_reports_it(tmp_path, monkeypatch):
+    """A verdict send that fails once is retried; JSON reports verdict_sent."""
+    import json
+    state_path = _make_state(tmp_path, extra={"nightly_verdict": "Quiet night."})
+    monkeypatch.setattr(report, "SEND_RETRY_DELAYS", (0.0, 0.0))
+    results = iter([True, False, True])  # metrics ok, verdict fails then succeeds
+    calls = []
+
+    async def fake_send(text):
+        calls.append(text)
+        return next(results)
+
+    monkeypatch.setattr(report, "send", fake_send)
+    parsed = json.loads(_capture_main(monkeypatch, [
+        "loop.report", "--mode", "summary", "--state", str(state_path),
+    ]).strip())
+    assert parsed["sent"] is True
+    assert parsed["verdict_sent"] is True
+    assert calls[1:] == ["Quiet night.", "Quiet night."]
+
+
+def test_real_send_verdict_gives_up_after_retries(tmp_path, monkeypatch):
+    """Exceptions and False results are retried, then verdict_sent is False."""
+    import json
+    state_path = _make_state(tmp_path, extra={"nightly_verdict": "Quiet night."})
+    monkeypatch.setattr(report, "SEND_RETRY_DELAYS", (0.0, 0.0))
+    calls = []
+
+    async def fake_send(text):
+        calls.append(text)
+        if len(calls) == 1:
+            return True
+        raise RuntimeError("ConnectError")
+
+    monkeypatch.setattr(report, "send", fake_send)
+    parsed = json.loads(_capture_main(monkeypatch, [
+        "loop.report", "--mode", "summary", "--state", str(state_path),
+    ]).strip())
+    assert parsed["sent"] is True
+    assert parsed["verdict_sent"] is False
+    assert len(calls) == 4  # 1 metrics + 3 verdict attempts
+
+
+def test_real_send_no_verdict_reports_null(tmp_path, monkeypatch):
+    import json
+    state_path = _make_state(tmp_path)
+
+    async def fake_send(text):
+        return True
+
+    monkeypatch.setattr(report, "send", fake_send)
+    parsed = json.loads(_capture_main(monkeypatch, [
+        "loop.report", "--mode", "summary", "--state", str(state_path),
+    ]).strip())
+    assert parsed["verdict_sent"] is None

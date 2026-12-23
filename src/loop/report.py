@@ -207,6 +207,29 @@ async def send(text: str) -> bool:
     return await service.send_text_message(text)
 
 
+# Back-off between Telegram send attempts. The nightly report lands right on
+# wlan0's daily ~18:01 DHCP renew, and NotificationService returns False (it
+# does not raise) on httpx.ConnectError, so a single attempt silently lost the
+# verdict on 2 of 3 nights (2026-12-21, 2026-12-23). A failed connect delivered
+# nothing, so retrying it cannot duplicate.
+SEND_RETRY_DELAYS: tuple[float, ...] = (15.0, 45.0)
+
+
+def send_with_retry(text: str) -> bool:
+    """Send `text`, retrying after each delay in SEND_RETRY_DELAYS on failure."""
+    import time
+
+    for delay in (0.0, *SEND_RETRY_DELAYS):
+        if delay:
+            time.sleep(delay)
+        try:
+            if asyncio.run(send(text)):
+                return True
+        except Exception:  # noqa: BLE001
+            pass
+    return False
+
+
 def main() -> None:
     import argparse
     from loop import state as state_mod
@@ -264,13 +287,11 @@ def main() -> None:
                 "nightly_verdict": verdict,
             }))
         else:
-            ok = asyncio.run(send(text))
-            if verdict:
-                try:
-                    asyncio.run(send(verdict))
-                except Exception:  # noqa: BLE001
-                    pass
-            print(json.dumps({"sent": ok, "mode": args.mode}))
+            ok = send_with_retry(text)
+            verdict_sent = send_with_retry(verdict) if verdict else None
+            print(json.dumps(
+                {"sent": ok, "verdict_sent": verdict_sent, "mode": args.mode}
+            ))
     except Exception as e:  # noqa: BLE001
         print(json.dumps({"error": str(e)}))
         raise SystemExit(1)
