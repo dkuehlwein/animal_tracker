@@ -449,7 +449,7 @@
     }
   ],
   "last_auth_alert_loopday": "2026-12-18",
-  "last_heartbeat_loopday": "2026-12-23",
+  "last_heartbeat_loopday": "2026-12-24",
   "last_metrics": {
     "date": "2026-12-24",
     "error_count": 0,
@@ -494,8 +494,8 @@
   },
   "last_scene_change_alert_loopday": "2026-10-19",
   "last_staleness_alert_loopday": "2026-12-19",
-  "last_tick_completed_day": "2026-12-23",
-  "nightly_verdict": "Two quick bird visits this morning, both sent to you, and thanks for labelling them. No missed animals in the all-day timelapse and nothing to tune, so no change tonight.",
+  "last_tick_completed_day": "2026-12-24",
+  "nightly_verdict": "Quiet Christmas Eve: one dark, empty-looking photo this morning (thanks for labelling it) and one person, kept private. No missed animals in the all-day timelapse, so no change tonight.",
   "paused": false,
   "pending_restart_at": null,
   "watermark": 6053
