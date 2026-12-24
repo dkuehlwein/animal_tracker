@@ -451,14 +451,14 @@
   "last_auth_alert_loopday": "2026-12-18",
   "last_heartbeat_loopday": "2026-12-23",
   "last_metrics": {
-    "date": "2026-12-23",
+    "date": "2026-12-24",
     "error_count": 0,
     "error_rate": 0.0,
     "fn_ci": null,
     "fn_rate": "unmeasured",
     "fp_ci": [
       0.0,
-      0.6576197724933469
+      1.0
     ],
     "fp_claude_ci": [
       0.0,
@@ -469,7 +469,7 @@
     "fp_count": 0,
     "fp_human_ci": [
       0.0,
-      0.6576197724933469
+      1.0
     ],
     "fp_human_count": 0,
     "fp_human_rate": 0.0,
@@ -481,11 +481,11 @@
     "fp_md_rate": 0.0,
     "fp_rate": 0.0,
     "fp_trustworthy": true,
-    "labeled_triggers": 2,
-    "n_cant_tell": 0,
+    "labeled_triggers": 0,
+    "n_cant_tell": 1,
     "n_claude": 0,
-    "n_human": 2,
-    "n_human_suppressed": 0,
+    "n_human": 0,
+    "n_human_suppressed": 1,
     "n_md": 0,
     "n_person": 0,
     "n_sampled_out": 0,
@@ -498,5 +498,5 @@
   "nightly_verdict": "Two quick bird visits this morning, both sent to you, and thanks for labelling them. No missed animals in the all-day timelapse and nothing to tune, so no change tonight.",
   "paused": false,
   "pending_restart_at": null,
-  "watermark": 6051
+  "watermark": 6053
 }
