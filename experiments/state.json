@@ -451,7 +451,7 @@
   "last_auth_alert_loopday": "2026-12-18",
   "last_heartbeat_loopday": "2026-12-24",
   "last_metrics": {
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "error_count": 0,
     "error_rate": 0.0,
     "fn_ci": null,
@@ -482,7 +482,7 @@
     "fp_rate": 0.0,
     "fp_trustworthy": true,
     "labeled_triggers": 0,
-    "n_cant_tell": 1,
+    "n_cant_tell": 0,
     "n_claude": 0,
     "n_human": 0,
     "n_human_suppressed": 1,
@@ -490,7 +490,7 @@
     "n_person": 0,
     "n_sampled_out": 0,
     "n_unlabeled": 0,
-    "total_triggers": 2
+    "total_triggers": 1
   },
   "last_scene_change_alert_loopday": "2026-10-19",
   "last_staleness_alert_loopday": "2026-12-19",
@@ -498,5 +498,5 @@
   "nightly_verdict": "Quiet Christmas Eve: one dark, empty-looking photo this morning (thanks for labelling it) and one person, kept private. No missed animals in the all-day timelapse, so no change tonight.",
   "paused": false,
   "pending_restart_at": null,
-  "watermark": 6053
+  "watermark": 6054
 }
