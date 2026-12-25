@@ -1,5 +1,5 @@
 {
-  "active_experiment_id": null,
+  "active_experiment_id": 45,
   "backlog": [
     {
       "hypothesis": "CONCLUDED 2026-06-15 (keep). Same-channel \ud83d\udd0d REVIEW prefix on status\u2208{NO_ANIMAL,UNCLASSIFIABLE} flags 99% of FP at 0 FN; live since 06-12, location-agnostic. Second-channel routing is OUT per Daniel (no 2nd channel \u2014 adds overhead, won't click two). See runs/0001 + LEARNINGS.",
@@ -324,6 +324,13 @@
       "slug": "review-sample-rate-1",
       "status": "concluded",
       "validation": "live"
+    },
+    {
+      "hypothesis": "OPENED 2026-12-25. Lower MOTION_THRESHOLD 800->400: timelapse audit found 2 birds (magpie 11:15-11:17, blackbird-like 09:35) that never triggered, with blobs below 800; animal motion_area histogram peaks at the 800 floor (97/356 in [800,900)). See runs/0032.",
+      "id": 45,
+      "slug": "motion-threshold-400",
+      "status": "active",
+      "validation": "live"
     }
   ],
   "baselines": {
@@ -331,6 +338,7 @@
   },
   "best_known_good": {},
   "deployed": {
+    "MOTION_THRESHOLD": 400,
     "PERFORMANCE_HUMAN_DENSITY_COUNT": 8,
     "PERFORMANCE_HUMAN_DENSITY_WINDOW_SECONDS": 1800,
     "PERFORMANCE_HUMAN_PROXIMITY_WINDOW_SECONDS": 240,
@@ -446,6 +454,18 @@
         "SPECIES_HUMAN_DETECTION_CONFIDENCE": 0.5
       },
       "replaced_at": "2026-11-15T03:25+01:00"
+    },
+    {
+      "config": {
+        "PERFORMANCE_HUMAN_DENSITY_COUNT": 8,
+        "PERFORMANCE_HUMAN_DENSITY_WINDOW_SECONDS": 1800,
+        "PERFORMANCE_HUMAN_PROXIMITY_WINDOW_SECONDS": 240,
+        "PERFORMANCE_HUMAN_SWEEP_MAX_FRAMES": 4,
+        "PERFORMANCE_MAX_IMAGES": 300,
+        "PERFORMANCE_REVIEW_SAMPLE_RATE": 1.0,
+        "SPECIES_HUMAN_DETECTION_CONFIDENCE": 0.5
+      },
+      "replaced_at": "2026-12-26T03:25+01:00"
     }
   ],
   "last_auth_alert_loopday": "2026-12-18",
@@ -495,8 +515,8 @@
   "last_scene_change_alert_loopday": "2026-10-19",
   "last_staleness_alert_loopday": "2026-12-19",
   "last_tick_completed_day": "2026-12-24",
-  "nightly_verdict": "Quiet Christmas Eve: one dark, empty-looking photo this morning (thanks for labelling it) and one person, kept private. No missed animals in the all-day timelapse, so no change tonight.",
+  "nightly_verdict": "Merry Christmas: one person today, kept private. But the all-day timelapse showed a magpie walking across the lawn for two minutes and another bird at 09:35 that the camera never triggered on, so tonight I'm making the motion detector twice as sensitive (live from 03:30). Expect a few more photos, including some empty ones.",
   "paused": false,
-  "pending_restart_at": null,
+  "pending_restart_at": "2026-12-26T03:25+01:00",
   "watermark": 6054
 }

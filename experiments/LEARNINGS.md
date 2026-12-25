@@ -14,3 +14,4 @@ corpus with CI support. Keep terse; link the run file that established each.
   sensitivity tuning is FN-risky and futile as an FP lever; recurrence is REAL
   motion (swinging feeder / wind / sun-dapple), not static scenes MOG2 failed to
   absorb. No env knob in BOUNDS reaches the FP root cause. (run 0002, exp #4)
+- **The 800 motion floor costs real birds (2026-12-25, exp #45).** The timelapse audit caught a magpie (2-min visit, crude blob ≤350 px) and a blackbird-like bird (~100 px) that never triggered. The animal motion_area histogram peaks at the floor. The `Monitoring... motion_area=` log is 0 on every non-trigger frame by construction, so near misses are only visible via `scripts/fn_audit_timelapse.py` plus a look at the frames. (runs/0032)
