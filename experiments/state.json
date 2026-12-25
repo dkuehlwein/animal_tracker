@@ -469,7 +469,7 @@
     }
   ],
   "last_auth_alert_loopday": "2026-12-18",
-  "last_heartbeat_loopday": "2026-12-24",
+  "last_heartbeat_loopday": "2026-12-25",
   "last_metrics": {
     "date": "2026-12-25",
     "error_count": 0,
@@ -514,7 +514,7 @@
   },
   "last_scene_change_alert_loopday": "2026-10-19",
   "last_staleness_alert_loopday": "2026-12-19",
-  "last_tick_completed_day": "2026-12-24",
+  "last_tick_completed_day": "2026-12-25",
   "nightly_verdict": "Merry Christmas: one person today, kept private. But the all-day timelapse showed a magpie walking across the lawn for two minutes and another bird at 09:35 that the camera never triggered on, so tonight I'm making the motion detector twice as sensitive (live from 03:30). Expect a few more photos, including some empty ones.",
   "paused": false,
   "pending_restart_at": "2026-12-26T03:25+01:00",
